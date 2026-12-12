@@ -2,9 +2,9 @@
 
 ## 1. Test infrastructure
 
-- [ ] 1.1 Create branch `feat/LS-002-db-migrations-default-user` from `main` and verify with `git branch --show-current`
-- [ ] 1.2 Add Testcontainers (Postgres module, JUnit 5) and a shared-container test base; verify a trivial `SELECT 1` test passes under rootless Podman
-- [ ] 1.3 Document the Podman socket settings in `README.md` and `.env.example`; verify by running `./gradlew test` in a fresh shell following the README
+- [x] 1.1 Create branch `feat/LS-002-db-migrations-default-user` from `main` and verify with `git branch --show-current`
+- [x] 1.2 Add Testcontainers (Postgres module, JUnit 5) and a shared-container test base; verify a trivial `SELECT 1` test passes under rootless Podman
+- [x] 1.3 Document the Podman socket settings in `README.md` and `.env.example`; verify by running `./gradlew test` in a fresh shell following the README
 
 ## 2. Migrations and default user (tests first)
 

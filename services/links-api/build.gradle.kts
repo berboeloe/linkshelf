@@ -34,8 +34,18 @@ dependencies {
 
     testImplementation("io.ktor:ktor-server-test-host")
     testImplementation(kotlin("test"))
+    testImplementation("org.testcontainers:testcontainers-postgresql:2.0.5")
+    testImplementation("org.postgresql:postgresql:42.7.15")
 }
 
 tasks.test {
     useJUnitPlatform()
+    // Testcontainers talks to the container engine through a Docker-compatible socket.
+    // With rootless Podman that socket lives under XDG_RUNTIME_DIR; Ryuk (Testcontainers'
+    // cleanup container) does not run reliably under rootless Podman, so it is disabled.
+    val runtimeDir = System.getenv("XDG_RUNTIME_DIR")
+    if (System.getenv("DOCKER_HOST") == null && runtimeDir != null) {
+        environment("DOCKER_HOST", "unix://$runtimeDir/podman/podman.sock")
+    }
+    environment("TESTCONTAINERS_RYUK_DISABLED", System.getenv("TESTCONTAINERS_RYUK_DISABLED") ?: "true")
 }
