@@ -1,0 +1,18 @@
+# Kotlin / Gradle
+.gradle/
+build/
+*.class
+.kotlin/
+# Go
+/bin/
+# Node
+node_modules/
+dist/
+# Editors / OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+# Secrets
+.env
+*.pem
