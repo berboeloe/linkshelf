@@ -8,14 +8,14 @@
 
 ## 2. Migrations and default user (tests first)
 
-- [ ] 2.1 Write failing tests: starting against an empty database applies all migrations and leaves exactly one user with id `DefaultUser.ID`; a second migration run applies nothing and keeps one user; verify they fail
-- [ ] 2.2 Add Flyway, HikariCP and the PostgreSQL driver; write `V1`..`V4` migrations as in design.md and run Flyway in `Application.module()`; verify the tests pass
-- [ ] 2.3 Add a test that the `links` unique constraint on `(owner_id, url)` and the `link_tags` cascade exist (insert directly with SQL); verify it passes
+- [x] 2.1 Write failing tests: starting against an empty database applies all migrations and leaves exactly one user with id `DefaultUser.ID`; a second migration run applies nothing and keeps one user; verify they fail
+- [x] 2.2 Add Flyway, HikariCP and the PostgreSQL driver; write `V1`..`V4` migrations as in design.md and run Flyway in `Application.module()`; verify the tests pass
+- [x] 2.3 Add a test that the `links` unique constraint on `(owner_id, url)` and the `link_tags` cascade exist (insert directly with SQL); verify it passes
 
 ## 3. Health check with database (tests first)
 
-- [ ] 3.1 Write failing tests: `/health` returns `200` with `"database":"ok"` when the database is up, and `503` with code `database_unavailable` when the container is stopped; verify they fail
-- [ ] 3.2 Implement the `SELECT 1` check with a 2 s timeout and the `503` body; verify the tests pass
+- [x] 3.1 Write failing tests: `/health` returns `200` with `"database":"ok"` when the database is up, and `503` with code `database_unavailable` when the container is stopped; verify they fail
+- [x] 3.2 Implement the `SELECT 1` check with a 2 s timeout and the `503` body; verify the tests pass
 
 ## 4. Integration
 

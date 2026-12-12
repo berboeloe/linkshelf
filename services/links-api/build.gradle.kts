@@ -31,11 +31,14 @@ dependencies {
     implementation("io.ktor:ktor-server-content-negotiation")
     implementation("io.ktor:ktor-serialization-kotlinx-json")
     implementation("ch.qos.logback:logback-classic:1.6.8")
+    implementation("org.postgresql:postgresql:42.7.15")
+    implementation("com.zaxxer:HikariCP:7.1.0")
+    implementation("org.flywaydb:flyway-core:13.14.0")
+    implementation("org.flywaydb:flyway-database-postgresql:13.14.0")
 
     testImplementation("io.ktor:ktor-server-test-host")
     testImplementation(kotlin("test"))
     testImplementation("org.testcontainers:testcontainers-postgresql:2.0.5")
-    testImplementation("org.postgresql:postgresql:42.7.15")
 }
 
 tasks.test {
