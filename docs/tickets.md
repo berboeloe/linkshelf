@@ -6,7 +6,7 @@ Branch per ticket: `feat/LS-NNN-<slug>`.
 
 | ID | Title | Change folder | Depends on | Status |
 |---|---|---|---|---|
-| LS-001 | Gradle/Ktor skeleton with health check and compose | `openspec/changes/ls-001-links-api-scaffold/` | - | todo |
+| LS-001 | Gradle/Ktor skeleton with health check and compose | `openspec/changes/ls-001-links-api-scaffold/` | - | in review |
 | LS-002 | Flyway schema, default user seed, Testcontainers on Podman | `openspec/changes/ls-002-db-migrations-default-user/` | LS-001 | todo |
 | LS-003 | One error shape for every 4xx/5xx, request id, logging | `openspec/changes/ls-003-error-handling/` | LS-001 | todo |
 | LS-004 | POST /links with URL validation and normalization | `openspec/changes/ls-004-create-link/` | LS-002, LS-003 | todo |
