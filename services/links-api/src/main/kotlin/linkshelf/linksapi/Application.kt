@@ -14,6 +14,8 @@ import kotlinx.serialization.Serializable
 import linkshelf.linksapi.db.Database
 import linkshelf.linksapi.db.HealthCheck
 import linkshelf.linksapi.errors.ErrorResponse
+import linkshelf.linksapi.errors.StrictJson
+import linkshelf.linksapi.errors.installErrorHandling
 import javax.sql.DataSource
 
 fun main() {
@@ -30,7 +32,8 @@ fun Application.module(dataSource: DataSource) {
     Database.migrate(dataSource)
     val healthCheck = HealthCheck(dataSource)
 
-    install(ContentNegotiation) { json() }
+    installErrorHandling()
+    install(ContentNegotiation) { json(StrictJson) }
 
     routing {
         get("/health") {
@@ -48,3 +51,6 @@ fun Application.module(dataSource: DataSource) {
 
 @Serializable
 data class HealthResponse(val status: String, val database: String)
+
+/** Logger name for the one-line-per-request log (CallLogging). */
+const val REQUEST_LOGGER = "linkshelf.requests"
