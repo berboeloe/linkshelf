@@ -32,6 +32,7 @@ fun Application.module(dataSource: DataSource) {
     Database.migrate(dataSource)
     val healthCheck = HealthCheck(dataSource)
 
+    installRequestTracing()
     installErrorHandling()
     install(ContentNegotiation) { json(StrictJson) }
 

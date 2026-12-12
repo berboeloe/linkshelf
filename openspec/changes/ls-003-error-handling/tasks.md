@@ -11,11 +11,11 @@
 ## 2. Request id and logging (tests first)
 
 - [x] 2.1 Write failing tests: client `X-Request-Id` is echoed; a missing one is generated; one log line per request contains method, path, status and request id (capture with a Logback list appender); verify they fail
-- [ ] 2.2 Install CallId and CallLogging with a JSON Logback encoder; verify the tests pass and `./gradlew test` is green
+- [x] 2.2 Install CallId and CallLogging with a JSON Logback encoder; verify the tests pass and `./gradlew test` is green
 
 ## 3. Contract skeleton
 
-- [ ] 3.1 Add `src/main/resources/openapi.yaml` with `info`, `/health` and the `Error` schema including all codes from `docs/prd.md` 4.8; verify it parses with an OpenAPI validator (e.g. a unit test that loads it with swagger-parser)
+- [x] 3.1 Add `src/main/resources/openapi.yaml` with `info`, `/health` and the `Error` schema including all codes from `docs/prd.md` 4.8; verify it parses with an OpenAPI validator (e.g. a unit test that loads it with swagger-parser)
 
 ## Workflow follow-up
 
