@@ -20,6 +20,20 @@ cd services/links-api
 ./gradlew test     # tests only
 ```
 
+### Tests and Podman
+
+Database tests use [Testcontainers](https://testcontainers.com/), which starts a throwaway
+`postgres:18` container through a Docker-compatible socket. With rootless Podman:
+
+```bash
+systemctl --user enable --now podman.socket   # once
+```
+
+`./gradlew test` then finds the socket automatically: if `DOCKER_HOST` is not set, the build
+points it at `unix://$XDG_RUNTIME_DIR/podman/podman.sock`, and it sets
+`TESTCONTAINERS_RYUK_DISABLED=true` because Ryuk (Testcontainers' cleanup container) does not run
+reliably under rootless Podman. Export either variable yourself to override.
+
 ### Run the local stack (API + Postgres)
 
 ```bash
