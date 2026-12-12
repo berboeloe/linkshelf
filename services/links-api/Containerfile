@@ -1,0 +1,21 @@
+# Build stage: full JDK, compiles the fat jar with the Gradle wrapper.
+FROM docker.io/library/eclipse-temurin:25-jdk AS build
+WORKDIR /src
+COPY gradlew settings.gradle.kts build.gradle.kts ./
+COPY gradle ./gradle
+# Download Gradle and dependencies first so this layer is cached when only sources change.
+RUN ./gradlew --no-daemon dependencies > /dev/null
+COPY src ./src
+RUN ./gradlew --no-daemon buildFatJar
+
+# Runtime stage: JRE only, runs as a non-root user.
+FROM docker.io/library/eclipse-temurin:25-jre
+RUN export DEBIAN_FRONTEND=noninteractive \
+    && apt-get update && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --uid 10001 --no-create-home app
+WORKDIR /app
+COPY --from=build /src/build/libs/links-api.jar ./links-api.jar
+USER app
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "/app/links-api.jar"]
