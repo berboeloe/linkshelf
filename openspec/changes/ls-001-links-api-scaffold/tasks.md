@@ -13,11 +13,11 @@
 
 ## 3. Container and compose
 
-- [ ] 3.1 Add a multi-stage `services/links-api/Containerfile` (build fat jar, run on JRE 25); verify `podman build` succeeds
-- [ ] 3.2 Add root `compose.yaml` with `links-api` (port `127.0.0.1:8080:8080`, healthcheck on `/health`) and `postgres:18` (no published port, named volume, healthcheck); verify `podman compose up -d --build` and `curl 127.0.0.1:8080/health` returns 200
-- [ ] 3.3 Verify Postgres is not published: `podman port` on the Postgres container prints nothing
-- [ ] 3.4 Add `.env.example`, add `.env` to `.gitignore`; verify `git check-ignore .env` reports it and the stack starts from a copied `.env`
-- [ ] 3.5 Document build, test, run and stop commands in `README.md`; verify each documented command runs as written
+- [x] 3.1 Add a multi-stage `services/links-api/Containerfile` (build fat jar, run on JRE 25); verify `podman build` succeeds
+- [x] 3.2 Add root `compose.yaml` with `links-api` (port `127.0.0.1:8080:8080`, healthcheck on `/health`) and `postgres:18` (no published port, named volume, healthcheck); verify `podman compose up -d --build` and `curl 127.0.0.1:8080/health` returns 200
+- [x] 3.3 Verify Postgres is not published: `podman port` on the Postgres container prints nothing
+- [x] 3.4 Add `.env.example`, add `.env` to `.gitignore`; verify `git check-ignore .env` reports it and the stack starts from a copied `.env`
+- [x] 3.5 Document build, test, run and stop commands in `README.md`; verify each documented command runs as written
 
 ## Workflow follow-up
 
