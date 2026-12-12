@@ -19,7 +19,7 @@
 
 ## 4. Integration
 
-- [ ] 4.1 Make the API wait for Postgres in `compose.yaml` (`depends_on` healthy); verify `podman compose down -v && podman compose up -d --build` starts cleanly and `/health` returns `"database":"ok"`
+- [x] 4.1 Make the API wait for Postgres in `compose.yaml` (`depends_on` healthy); verify `podman compose down -v && podman compose up -d --build` starts cleanly and `/health` returns `"database":"ok"`
 
 ## Workflow follow-up
 
