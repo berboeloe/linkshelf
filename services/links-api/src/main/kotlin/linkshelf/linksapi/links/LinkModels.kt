@@ -18,6 +18,7 @@ data class CreateLinkRequest(
     val url: String? = null,
     val title: String? = null,
     val note: String? = null,
+    val tags: List<String>? = null,
 )
 
 /** A link as clients see it. The owner is never included. */
@@ -44,6 +45,11 @@ data class Link(
 ) {
     fun toResponse(tags: List<String> = emptyList()) =
         LinkResponse(id.toString(), url, title, note, tags, createdAt, updatedAt)
+}
+
+/** A link together with its tags, sorted. */
+data class LinkWithTags(val link: Link, val tags: List<String>) {
+    fun toResponse() = link.toResponse(tags)
 }
 
 /** Writes an [Instant] as RFC 3339 in UTC with exactly three fraction digits, e.g. `2026-12-13T05:01:02.345Z`. */
