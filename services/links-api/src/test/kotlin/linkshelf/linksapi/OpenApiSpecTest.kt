@@ -32,7 +32,11 @@ class OpenApiSpecTest {
     fun `openapi yaml documents POST links with the Link schema`() {
         val api = assertNotNull(OpenAPIV3Parser().readContents(javaClass.getResource("/openapi.yaml")!!.readText(), null, null).openAPI)
         val post = assertNotNull(api.paths["/links"]?.post, "POST /links documented")
-        assertEquals(setOf("201", "400", "413", "415", "422"), post.responses.keys.toSet())
+        assertEquals(setOf("201", "400", "409", "413", "415", "422"), post.responses.keys.toSet())
+        val conflict = assertNotNull(post.responses["409"]?.content?.get("application/json")?.schema?.`$ref`)
+        assertEquals("#/components/schemas/DuplicateUrlError", conflict)
+        val details = api.components.schemas["DuplicateUrlError"]?.properties?.get("error")?.properties?.get("details")
+        assertEquals(listOf("existing_id"), details?.required)
         val schemas = api.components.schemas
         assertEquals<Set<String>?>(setOf("url", "title", "note"), schemas["CreateLinkRequest"]?.properties?.keys)
         assertEquals<Set<String>?>(
