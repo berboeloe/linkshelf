@@ -57,7 +57,8 @@ private val jsonPath = Regex("""path: \$\.([A-Za-z0-9_]+)""")
 /** Decodes a JSON tree into [T]; any mismatch becomes a 422 naming the offending field. */
 fun <T> decodeStrict(deserializer: DeserializationStrategy<T>, element: JsonElement): T =
     try {
-        StrictJson.decodeFromJsonElement(deserializer, element)
+        // Decode from text, not the tree: tree decoding loses the parent name in list paths ("$.0" instead of "$.tags[0]").
+        StrictJson.decodeFromString(deserializer, element.toString())
     } catch (e: MissingFieldException) {
         val field = e.missingFields.firstOrNull() ?: "body"
         throw ValidationFailed(field, "Field '$field' is required.")

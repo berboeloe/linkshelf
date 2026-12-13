@@ -7,6 +7,7 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import linkshelf.linksapi.errors.Conflict
 import linkshelf.linksapi.errors.ValidationFailed
+import linkshelf.linksapi.tags.Tag
 import java.util.UUID
 
 /** Link rules (docs/prd.md 4.1 to 4.3) between the HTTP routes and the repository. */
@@ -15,20 +16,22 @@ class LinkService(private val repository: LinkRepository) {
     /** R1 has no authentication: every link belongs to the seeded default user. */
     private val currentOwner: UUID = DefaultUser.ID
 
-    suspend fun create(request: CreateLinkRequest): Link {
+    /** Validates everything first (so invalid input never reaches the database), then saves. */
+    suspend fun create(request: CreateLinkRequest): LinkWithTags {
         val url = UrlRules.normalize(request.url ?: throw ValidationFailed("url", "The url is required."))
         val title = cleanText(request.title, "title", MAX_TITLE)
         val note = cleanText(request.note, "note", MAX_NOTE)
-        return withContext(Dispatchers.IO) { insertOrConflict(url, title, note) }
+        val tags = Tag.parseAll(request.tags.orEmpty())
+        return withContext(Dispatchers.IO) { insertOrConflict(url, title, note, tags) }
     }
 
     /**
      * Inserts, or throws 409 duplicate_url with the existing id. If the existing link is deleted
      * between the failed insert and the lookup, the insert is tried once more.
      */
-    private fun insertOrConflict(url: String, title: String?, note: String?): Link {
+    private fun insertOrConflict(url: String, title: String?, note: String?, tags: List<Tag>): LinkWithTags {
         repeat(2) {
-            repository.insertIfAbsent(currentOwner, url, title, note)?.let { return it }
+            repository.insertIfAbsent(currentOwner, url, title, note, tags)?.let { return it }
             repository.findIdByUrl(currentOwner, url)?.let { existingId ->
                 throw Conflict(
                     "duplicate_url",

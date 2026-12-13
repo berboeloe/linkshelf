@@ -38,7 +38,10 @@ class OpenApiSpecTest {
         val details = api.components.schemas["DuplicateUrlError"]?.properties?.get("error")?.properties?.get("details")
         assertEquals(listOf("existing_id"), details?.required)
         val schemas = api.components.schemas
-        assertEquals<Set<String>?>(setOf("url", "title", "note"), schemas["CreateLinkRequest"]?.properties?.keys)
+        assertEquals<Set<String>?>(setOf("url", "title", "note", "tags"), schemas["CreateLinkRequest"]?.properties?.keys)
+        val tags = assertNotNull(schemas["CreateLinkRequest"]?.properties?.get("tags"))
+        assertEquals(null, tags.maxItems, "duplicates are merged, so the raw list has no item limit")
+        assertEquals("^[a-z0-9_-]{1,50}$", tags.items?.pattern)
         assertEquals<Set<String>?>(
             setOf("id", "url", "title", "note", "tags", "created_at", "updated_at"),
             schemas["Link"]?.properties?.keys,
