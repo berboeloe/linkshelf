@@ -40,7 +40,7 @@ class OpenApiSpecTest {
         val schemas = api.components.schemas
         assertEquals<Set<String>?>(setOf("url", "title", "note", "tags"), schemas["CreateLinkRequest"]?.properties?.keys)
         val tags = assertNotNull(schemas["CreateLinkRequest"]?.properties?.get("tags"))
-        assertEquals(20, tags.maxItems)
+        assertEquals(null, tags.maxItems, "duplicates are merged, so the raw list has no item limit")
         assertEquals("^[a-z0-9_-]{1,50}$", tags.items?.pattern)
         assertEquals<Set<String>?>(
             setOf("id", "url", "title", "note", "tags", "created_at", "updated_at"),

@@ -13,7 +13,7 @@
 
 ## 3. Contract
 
-- [x] 3.1 Add `tags` to `CreateLinkRequest` in `openapi.yaml` (pattern, max 20 items); verify the file still parses
+- [x] 3.1 Add `tags` to `CreateLinkRequest` in `openapi.yaml` (item pattern; no `maxItems`, because duplicates are merged and the limit is 20 distinct tags); verify the file still parses
 
 ## Workflow follow-up
 

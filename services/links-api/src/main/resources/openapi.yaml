@@ -143,7 +143,7 @@ components:
             Optional. Each tag is trimmed and lowercased first, then must match the pattern
             (so " Rust " is accepted and stored as "rust"). Duplicates are merged; at most 20 distinct tags.
             An invalid tag fails the whole request with 422 (details.field "tags") and no link is created.
-          maxItems: 20
+            There is no maxItems: repeated tags are allowed and merged. The 64 KB body limit caps the total size.
           items:
             type: string
             pattern: "^[a-z0-9_-]{1,50}$"
