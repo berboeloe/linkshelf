@@ -1,0 +1,80 @@
+openapi: 3.1.0
+info:
+  title: LinkShelf links-api
+  version: 0.1.0
+  description: |
+    Release 1 API for saving, listing, tagging and deleting links (see docs/prd.md).
+    No authentication in R1: every request acts as the seeded default user.
+    Every 4xx/5xx response uses the Error schema. Every response carries an X-Request-Id header.
+servers:
+  - url: http://127.0.0.1:8080
+paths:
+  /health:
+    get:
+      summary: Liveness and database check
+      operationId: getHealth
+      responses:
+        "200":
+          description: The app is running and the database answers.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+        "503":
+          description: The database is unreachable (code database_unavailable).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+components:
+  headers:
+    X-Request-Id:
+      description: The client's request id when valid, otherwise a generated one.
+      schema:
+        type: string
+  schemas:
+    Health:
+      type: object
+      additionalProperties: false
+      required: [status, database]
+      properties:
+        status:
+          type: string
+          enum: [ok]
+        database:
+          type: string
+          enum: [ok]
+    Error:
+      type: object
+      additionalProperties: false
+      required: [error]
+      properties:
+        error:
+          type: object
+          additionalProperties: false
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              enum:
+                - invalid_json
+                - link_not_found
+                - tag_not_found
+                - route_not_found
+                - method_not_allowed
+                - duplicate_url
+                - payload_too_large
+                - unsupported_media_type
+                - validation_failed
+                - invalid_cursor
+                - internal_error
+                - database_unavailable
+            message:
+              type: string
+            details:
+              type: object
+              description: Extra data, e.g. `field` for validation_failed or `existing_id` for duplicate_url.
+              additionalProperties: true
