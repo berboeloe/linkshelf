@@ -16,6 +16,9 @@ import linkshelf.linksapi.db.HealthCheck
 import linkshelf.linksapi.errors.ErrorResponse
 import linkshelf.linksapi.errors.StrictJson
 import linkshelf.linksapi.errors.installErrorHandling
+import linkshelf.linksapi.links.LinkRepository
+import linkshelf.linksapi.links.LinkService
+import linkshelf.linksapi.links.linkRoutes
 import javax.sql.DataSource
 
 fun main() {
@@ -31,6 +34,7 @@ fun main() {
 fun Application.module(dataSource: DataSource) {
     Database.migrate(dataSource)
     val healthCheck = HealthCheck(dataSource)
+    val linkService = LinkService(LinkRepository(dataSource))
 
     installRequestTracing()
     installErrorHandling()
@@ -47,6 +51,7 @@ fun Application.module(dataSource: DataSource) {
                 )
             }
         }
+        linkRoutes(linkService)
     }
 }
 

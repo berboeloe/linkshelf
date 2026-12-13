@@ -27,4 +27,18 @@ class OpenApiSpecTest {
             codes?.map { it.toString() }?.toSet(),
         )
     }
+
+    @Test
+    fun `openapi yaml documents POST links with the Link schema`() {
+        val api = assertNotNull(OpenAPIV3Parser().readContents(javaClass.getResource("/openapi.yaml")!!.readText(), null, null).openAPI)
+        val post = assertNotNull(api.paths["/links"]?.post, "POST /links documented")
+        assertEquals(setOf("201", "400", "413", "415", "422"), post.responses.keys.toSet())
+        val schemas = api.components.schemas
+        assertEquals<Set<String>?>(setOf("url", "title", "note"), schemas["CreateLinkRequest"]?.properties?.keys)
+        assertEquals<Set<String>?>(
+            setOf("id", "url", "title", "note", "tags", "created_at", "updated_at"),
+            schemas["Link"]?.properties?.keys,
+        )
+        assertEquals<Set<String>?>(schemas["Link"]?.properties?.keys, schemas["Link"]?.required?.toSet())
+    }
 }
