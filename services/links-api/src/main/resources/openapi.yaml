@@ -29,13 +29,109 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+  /links:
+    post:
+      summary: Save a link
+      operationId: createLink
+      description: |
+        The url is trimmed, its scheme and host are lowercased and the fragment is dropped.
+        title and note are trimmed; empty values are stored as null. Tags are always [] until tags can be sent.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateLinkRequest"
+      responses:
+        "201":
+          description: The saved link.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Link"
+        "400":
+          $ref: "#/components/responses/InvalidJson"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
+        "415":
+          $ref: "#/components/responses/UnsupportedMediaType"
+        "422":
+          $ref: "#/components/responses/ValidationFailed"
 components:
+  responses:
+    InvalidJson:
+      description: The body is not valid JSON (code invalid_json).
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    PayloadTooLarge:
+      description: The body is larger than 64 KB (code payload_too_large).
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    UnsupportedMediaType:
+      description: The body is not application/json (code unsupported_media_type).
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    ValidationFailed:
+      description: A field is missing, invalid or unknown (code validation_failed, details.field names it).
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
   headers:
     X-Request-Id:
       description: The client's request id when valid, otherwise a generated one.
       schema:
         type: string
   schemas:
+    CreateLinkRequest:
+      type: object
+      additionalProperties: false
+      required: [url]
+      properties:
+        url:
+          type: string
+          description: Absolute http or https URL with a host and no credentials; at most 2048 characters after normalization.
+          examples: ["https://example.com/article"]
+        title:
+          type: [string, "null"]
+          description: At most 500 characters after trimming.
+        note:
+          type: [string, "null"]
+          description: At most 10,000 characters after trimming.
+    Link:
+      type: object
+      additionalProperties: false
+      required: [id, url, title, note, tags, created_at, updated_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        url:
+          type: string
+        title:
+          type: [string, "null"]
+        note:
+          type: [string, "null"]
+        tags:
+          type: array
+          items:
+            type: string
+        created_at:
+          type: string
+          format: date-time
+          description: RFC 3339 in UTC with milliseconds, e.g. 2026-12-13T05:01:02.345Z.
+        updated_at:
+          type: string
+          format: date-time
     Health:
       type: object
       additionalProperties: false
