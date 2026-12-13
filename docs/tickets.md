@@ -11,7 +11,7 @@ Branch per ticket: `feat/LS-NNN-<slug>`.
 | LS-003 | One error shape for every 4xx/5xx, request id, logging | `openspec/changes/ls-003-error-handling/` | LS-001 | done |
 | LS-004 | POST /links with URL validation and normalization | `openspec/changes/ls-004-create-link/` | LS-002, LS-003 | done |
 | LS-005 | 409 on duplicate URL with the existing id | `openspec/changes/ls-005-duplicate-url-conflict/` | LS-004 | done |
-| LS-006 | Tag rules and tags in POST /links | `openspec/changes/ls-006-tags-on-create/` | LS-004 | todo |
+| LS-006 | Tag rules and tags in POST /links | `openspec/changes/ls-006-tags-on-create/` | LS-004 | in review |
 | LS-007 | GET /links/:id | `openspec/changes/ls-007-get-link/` | LS-004 | todo |
 | LS-008 | GET /links with keyset cursor pagination | `openspec/changes/ls-008-list-links-pagination/` | LS-007 | todo |
 | LS-009 | GET /links?tag= filter | `openspec/changes/ls-009-list-tag-filter/` | LS-006, LS-008 | todo |
