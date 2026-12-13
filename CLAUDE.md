@@ -26,4 +26,4 @@ Learning project: explain JVM/Kotlin, container and AWS terms simply when you us
 3. Tests first: write a failing test for each WHEN/THEN scenario before the implementation.
 4. Keep `tasks.md` checkboxes in the change folder up to date as you go.
 5. No secrets in the repo. Local config goes in `.env` (git-ignored); commit a `.env.example`.
-6. Never push to `main`, force-push, or run `openspec archive`; the human does that after review.
+6. Never push to `main` or force-push. Only archive changes that are already merged to main (the `/dev_start` housekeeping step).

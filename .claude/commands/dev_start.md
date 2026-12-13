@@ -4,10 +4,13 @@ argument-hint: "<ticket id, e.g. LS-001>"
 ---
 Build ticket $ARGUMENTS.
 
-1. Normalise the ID (e.g. `ls-1` -> `LS-001`). Find `openspec/changes/<id lowercase>-*/`. If it does not exist,
-   stop and say so. Check `docs/tickets.md`: if a dependency is not done, stop and tell me.
-2. Make sure the working tree is clean, then `git switch main && git pull` and create the branch
-   `feat/<ID>-<slug>` (slug from the folder name).
+1. Make sure the working tree is clean, then `git switch main && git pull`.
+2. Normalise the ID (e.g. `ls-1` -> `LS-001`). Find `openspec/changes/<id lowercase>-*/`. If it does not exist,
+   stop and say so. Create the branch `feat/<ID>-<slug>` (slug from the folder name).
+   Housekeeping: every other ticket marked `in review` in `docs/tickets.md` is already merged (it is on main).
+   For each one, run `openspec archive <change-name> --yes`, set its status to `done`, and commit as
+   `chore(<that ID>): archive change`. Then check `docs/tickets.md`: if a dependency of this ticket is not
+   done, stop and tell me.
 3. Read the change's proposal.md, design.md, tasks.md and every spec. Summarise in 5 lines what you will build,
    and list the scenarios you will cover with tests.
 4. Tests first: write tests for every WHEN/THEN scenario. Run them and confirm they fail for the right reason.
